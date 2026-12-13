@@ -16,7 +16,7 @@ portfolio or execute trades.
 
 | Your task | First step | What stays with the result |
 |---|---|---|
-| Inspect shared-factor concentration | [Open the correlation workbench](https://liquilens.in/agents/correlation/) and run its dated public panel | Alignment, source restrictions, gaps and reference assumptions |
+| Inspect shared-factor concentration | [Open the correlation workbench](https://liquilens.in/agents/correlation/) and read its public panel live, or its dated copy if the live read fails | Alignment, source restrictions, gaps and reference assumptions |
 | Review changing market observations | Follow the [market input guide](https://github.com/beepboop2025/noisefloor/blob/main/docs/MARKET_WORKFLOWS.md) with your permitted observations | Observation clocks, visibility gaps and descriptive review priorities |
 | Reduce repeated headlines | Run the self-contained Python example below | Original events, changed quantities and conflicting reports |
 | Connect an API or MCP client | [Open the client kit](https://beepboop2025.github.io/financial-evidence-skills/api/noisefloor/) | The same bounded input contract across transports |
