@@ -302,9 +302,8 @@ def test_financial_evidence_panels_retain_native_identity_and_review_holds(produ
 
 
 @pytest.mark.parametrize("product", ["liquilens", "seiche", "undertow", "riptide", "trading_agents", "palimpsest"])
-def test_product_examples_remain_executable_synthetic_research(product):
-    from examples.spectral_products import request_for
-    request = request_for(product)
+def test_synthetic_product_panels_remain_executable_research(product, synthetic_panel):
+    request = synthetic_panel(product)
     assert all(item["source"]["id"].startswith("synthetic:") for item in request["series"])
     result = spectral.assess(**request)
     assert result["status"] == "assessed"

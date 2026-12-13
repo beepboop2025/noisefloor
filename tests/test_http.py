@@ -205,19 +205,17 @@ def test_spectral_rest_and_mcp_share_results(base_url, path, name, payload):
     assert reply["result"]["structuredContent"] == expected
 
 
-def test_full_product_panel_works_over_rest(base_url):
-    from examples.spectral_products import request_for
+def test_full_product_panel_works_over_rest(base_url, synthetic_panel):
     from noisefloor import spectral
-    request = request_for("seiche")
+    request = synthetic_panel("seiche")
     status, actual = _post(base_url, request, path="/v1/spectral/assess")
     assert status == 200
     assert actual == spectral.assess(**request)
     assert actual["status"] == "assessed"
 
 
-def test_research_routes_reject_bad_input_without_logging_observations(base_url, capfd):
-    from examples.spectral_products import request_for
-    request = request_for("liquilens")
+def test_research_routes_reject_bad_input_without_logging_observations(base_url, capfd, synthetic_panel):
+    request = synthetic_panel("liquilens")
     marker = "private-institution-never-log"
     request["series"][0]["id"] = marker
     request["series"][0]["observations"][0]["value"] = True

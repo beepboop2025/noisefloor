@@ -16,14 +16,15 @@ portfolio or execute trades.
 
 | Your task | First step | What stays with the result |
 |---|---|---|
-| Inspect shared-factor concentration | [Open the correlation workbench](https://liquilens.in/agents/correlation/) and run a labeled synthetic example | Alignment, source restrictions, gaps and reference assumptions |
+| Inspect shared-factor concentration | [Open the correlation workbench](https://liquilens.in/agents/correlation/) and run its dated public panel | Alignment, source restrictions, gaps and reference assumptions |
 | Review changing market observations | Follow the [market input guide](https://github.com/beepboop2025/noisefloor/blob/main/docs/MARKET_WORKFLOWS.md) with your permitted observations | Observation clocks, visibility gaps and descriptive review priorities |
 | Reduce repeated headlines | Run the self-contained Python example below | Original events, changed quantities and conflicting reports |
 | Connect an API or MCP client | [Open the client kit](https://beepboop2025.github.io/financial-evidence-skills/api/noisefloor/) | The same bounded input contract across transports |
 
 Use Python or the CLI locally for private observations. The browser workbench
-submits the selected example only when you run it; its bundled examples are
-synthetic. Public financial-source retrieval is a separate workflow in the
+submits the selected panel only when you run it; its bundled panel holds US
+dollar overnight reference rates published by the Federal Reserve Bank of New
+York. Public financial-source retrieval is a separate workflow in the
 [Financial Evidence connection guide](https://beepboop2025.github.io/financial-evidence-skills/connect/).
 
 Release **0.4.0** introduced correlation spectra, shared-factor concentration, an
@@ -32,8 +33,10 @@ separate synthetic Dyson Brownian-motion simulator. See the
 [product applications and methods](https://github.com/beepboop2025/noisefloor/blob/main/docs/SPECTRAL_RISK.md).
 
 Try the [live correlation and Dyson workbench](https://liquilens.in/agents/correlation/)
-with explicitly synthetic examples for LiquiLens, Seiche, Undertow, Riptide,
-Palimpsest and trading-agent research. The
+with a published panel of SOFR, TGCR, BGCR, EFFR and OBFR (Source: Federal
+Reserve Bank of New York, read through Seiche). The repository ships the same
+panel as [`examples/us_dollar_overnight_rates.json`](https://github.com/beepboop2025/noisefloor/blob/main/examples/README.md).
+The Dyson reference stays synthetic. The
 [API client kit](https://beepboop2025.github.io/financial-evidence-skills/api/noisefloor/)
 includes OpenAPI, Postman, Bruno, HTTP and local Python workflows. Browser
 requests go to the public service only when you run them; use Python locally

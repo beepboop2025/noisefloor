@@ -72,13 +72,22 @@ products. Neither adapter fetches data or infers a licence.
 
 ```sh
 # From this candidate checkout, installed with pip install -e '.[dev]':
-python examples/spectral_products.py
-python examples/spectral_products.py --request seiche | noisefloor spectral
+python examples/spectral_real_panel.py
+noisefloor spectral examples/us_dollar_overnight_rates.json
 echo '{"dimension":6,"steps":40,"dt":0.05,"seed":6116}' | noisefloor dyson
 ```
 
-All example data are synthetic. The names describe integration roles, not
-observed product data. The framework-neutral callback is in
+The spectral example is published data, not a constructed panel: the daily
+volume-weighted medians of SOFR, TGCR, BGCR, EFFR and OBFR from the Federal
+Reserve Bank of New York, read through Seiche's public rate API on
+2026-12-13T12:07:52Z, with observations from 2026-05-26 to 2026-12-10.
+Source: Federal Reserve Bank of New York. It is a comparable funding panel of
+the kind the Seiche row above describes; it does not exercise the other rows.
+`python examples/spectral_real_panel.py --live` rebuilds it from the same API
+into a dated file; [examples/README.md](../examples/README.md) has the
+provenance and the refusal rules. The Dyson request is a synthetic reference,
+not market data. Synthetic panels for each application row remain as test
+fixtures in `tests/conftest.py`. The framework-neutral callback is in
 `examples/agent_tools.py`. MCP tools are `spectral_assessment` and
 `dyson_reference`; REST routes are `POST /v1/spectral/assess` and
 `POST /v1/research/dyson`. Discovery and OpenAPI expose the same strict schemas.

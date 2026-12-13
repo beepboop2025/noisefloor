@@ -1,18 +1,15 @@
-"""Synthetic product-specific panels; no product service or feed is contacted.
+"""Shared test fixtures.
 
-Run: python examples/spectral_products.py
-Export one CLI/REST request: python examples/spectral_products.py --request seiche
-The generated values demonstrate contracts, not actual institutions or markets.
+`synthetic_panel` builds the constructed correlation panels that used to ship as
+examples/spectral_products.py. They are synthetic test inputs, not market data
+and not product data. The published example panel lives in examples/.
 """
-import argparse
-import json
 import random
 from datetime import datetime, timedelta, timezone
 
-from noisefloor import spectral
+import pytest
 
-
-PROFILES = {
+SYNTHETIC_PROFILES = {
     "liquilens": ("spread", "bp", ["peer-a-funding-spread", "peer-b-funding-spread", "peer-c-funding-spread", "peer-d-funding-spread"]),
     "seiche": ("rate", "percent", ["funding-a", "funding-b", "funding-c", "funding-d"]),
     "undertow": ("spread", "bp", ["venue-a-spread", "venue-b-spread", "venue-c-spread", "venue-d-spread"]),
@@ -22,9 +19,9 @@ PROFILES = {
 }
 
 
-def request_for(product):
+def synthetic_spectral_request(product):
     """Build one explicitly synthetic, internally comparable panel."""
-    kind, unit, names = PROFILES[product]
+    kind, unit, names = SYNTHETIC_PROFILES[product]
     rng = random.Random(6116)
     start = datetime(2026, 1, 1, tzinfo=timezone.utc)
     clocks = [(start + timedelta(days=i)).isoformat() for i in range(121)]
@@ -46,25 +43,7 @@ def request_for(product):
             "policy": {"window_points": 60, "step_points": 60, "max_windows": 2}}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--request", choices=tuple(PROFILES))
-    args = parser.parse_args()
-    if args.request:
-        print(json.dumps(request_for(args.request)))
-        return
-    summaries = {}
-    for product in PROFILES:
-        report = spectral.assess(**request_for(product))
-        latest = report["latest"]
-        summaries[product] = {"status": report["status"],
-                              "leading_variance_share": latest["leading_variance_share"],
-                              "effective_rank": latest["effective_rank"],
-                              "reference_outliers": latest["reference"]["above_upper_count"],
-                              "dynamics": report["dynamics"]}
-    print(json.dumps({"data_status": "synthetic", "products": summaries,
-                      "native_product_deployment_verified": False}, indent=2))
-
-
-if __name__ == "__main__":
-    main()
+@pytest.fixture
+def synthetic_panel():
+    """Return the builder for one synthetic panel, selected by product profile name."""
+    return synthetic_spectral_request
