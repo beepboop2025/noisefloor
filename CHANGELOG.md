@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Replace the six synthetic product panels in `examples/spectral_products.py`
+  with one published panel, `examples/us_dollar_overnight_rates.json`: the
+  SOFR, TGCR, BGCR, EFFR and OBFR medians from the Federal Reserve Bank of New
+  York, read through Seiche. `examples/spectral_real_panel.py` assesses it
+  offline; `--live` rebuilds it into a dated file. The synthetic generator is
+  now a test fixture in `tests/conftest.py`. The `noisefloor` package is
+  unchanged.
+
 ## 0.4.4 (2026-11-23)
 
 - Clean the advertised MCP surface that directory scanners grade without

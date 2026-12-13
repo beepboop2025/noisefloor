@@ -1,17 +1,46 @@
-# Offline synthetic examples
+# Examples
 
-`spectral_products.py` demonstrates the correlation research contract for
-LiquiLens, Seiche, Undertow, Riptide, trading-agent research and Palimpsest
-coverage. Run `python examples/spectral_products.py`, or export a single request
-with `--request seiche` and pipe it to `noisefloor spectral`. Each profile uses
-constructed histories with increasing common exposure; no native product is
-queried or deployed. See [methods and product fit](../docs/SPECTRAL_RISK.md).
+## Published correlation panel
 
-Every value, market, company and headline in this directory is **synthetic**.
-The fixtures describe fixed dates, so reruns do not drift with the current clock.
-`rights: permitted` on the generated series describes these synthetic fixtures,
-not permission for an external market-data feed. `example.invalid` URLs are
-provenance placeholders and are never fetched.
+`us_dollar_overnight_rates.json` is a ready-to-use spectral request built from
+published data: the daily volume-weighted medians of SOFR, TGCR, BGCR, EFFR and
+OBFR from the Federal Reserve Bank of New York, read through Seiche's public
+rate API (`https://api.seiche.info/api/v2/rates`). It was retrieved on
+2026-12-13T12:07:52Z and covers observations from 2026-05-26 to 2026-12-10, as
+published and including any revisions; missing dates stay missing. It is the
+`request` block of the
+[LiquiLens workbench panel](https://liquilens.in/agents/correlation/examples/us-dollar-overnight-rates.json),
+unchanged. Source: Federal Reserve Bank of New York. Seiche marks these series
+as redistributable.
+
+```sh
+python examples/spectral_real_panel.py
+noisefloor spectral examples/us_dollar_overnight_rates.json
+python examples/spectral_real_panel.py --live
+```
+
+The first command assesses the committed panel without any network call and
+prints the result with its provenance. `--live` reads the five series again
+from `api.seiche.info` (`days=200`, one read every 3.5 seconds), maps them the
+way the LiquiLens site builder does, writes
+`us_dollar_overnight_rates_<retrieval date>.json` to the current directory (or
+`--output-dir`) and assesses it. It never replaces an existing file. A read
+that is not a complete, redistributable series stops the rebuild before
+anything is written. Provenance stays in the printed summary and in this file
+because NoiseFloor rejects unknown request fields. The result describes
+correlation structure; it is not a rate forecast, a credit view or a trading
+signal. See [methods and product fit](../docs/SPECTRAL_RISK.md).
+
+The constructed product panels that used to ship here as
+`spectral_products.py` are now synthetic test fixtures in `tests/conftest.py`.
+
+## Synthetic market and headline examples
+
+Every value, market, company and headline in `market.json`, `narrative.json`
+and `demo.py` is **synthetic**. The fixtures describe fixed dates, so reruns do
+not drift with the current clock. `rights: permitted` on their series describes
+these synthetic fixtures, not permission for an external market-data feed.
+`example.invalid` URLs are provenance placeholders and are never fetched.
 
 Run from the repository checkout:
 
