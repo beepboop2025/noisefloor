@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.5 (2026-12-15)
 
 - Replace the six synthetic product panels in `examples/spectral_products.py`
   with one published panel, `examples/us_dollar_overnight_rates.json`: the
@@ -9,6 +9,8 @@
   offline; `--live` rebuilds it into a dated file. The synthetic generator is
   now a test fixture in `tests/conftest.py`. The `noisefloor` package is
   unchanged.
+- The README now says the correlation workbench reads its public panel live,
+  or its dated copy if the live read fails.
 
 ## 0.4.4 (2026-11-23)
 
